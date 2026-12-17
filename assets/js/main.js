@@ -61,6 +61,71 @@
     });
   }
 
+  /* ---------- Pixel chibi: hops in when its section is on screen, talks, reacts to clicks ---------- */
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function setupChibi(el) {
+    var lines = (el.getAttribute('data-lines') || '').split('|').filter(Boolean);
+    var bubble = el.querySelector('.chibi-bubble');
+    var line = 0, talkTimer, actTimer, happyTimer;
+
+    function say(text, ms) {
+      if (!bubble || !text) return;
+      bubble.textContent = text;
+      el.classList.add('is-talking');
+      clearTimeout(talkTimer);
+      talkTimer = setTimeout(function () { el.classList.remove('is-talking'); }, ms || 3400);
+    }
+    function act(ms) {
+      el.classList.add('is-acting');
+      clearTimeout(actTimer);
+      actTimer = setTimeout(function () { el.classList.remove('is-acting'); }, ms || 2400);
+    }
+    function heart() {
+      var h = document.createElement('img');
+      h.src = 'assets/img/px/heart.svg';
+      h.alt = '';
+      h.className = 'sprite chibi-heart';
+      el.appendChild(h);
+      setTimeout(function () { h.remove(); }, 1000);
+    }
+
+    el.enter = function () {
+      if (el.classList.contains('is-in')) return;
+      el.classList.add('is-in');
+      setTimeout(function () { act(2400); say(lines[0], 3800); }, reduceMotion ? 0 : 500);
+    };
+
+    el.addEventListener('click', function () {
+      line = (line + 1) % Math.max(lines.length, 1);
+      el.classList.remove('is-acting');
+      el.classList.add('is-happy');
+      clearTimeout(happyTimer);
+      happyTimer = setTimeout(function () { el.classList.remove('is-happy'); }, 900);
+      say(lines[line], 3200);
+      if (!reduceMotion) heart();
+    });
+  }
+
+  var chibis = Array.prototype.slice.call(document.querySelectorAll('.chibi'));
+  chibis.forEach(setupChibi);
+  if ('IntersectionObserver' in window) {
+    var chibiObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        chibis.forEach(function (c) {
+          if (entry.target.contains(c)) c.enter();
+        });
+        chibiObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.35 });
+    chibis.forEach(function (c) {
+      var section = c.closest('section') || c;
+      chibiObserver.observe(section);
+    });
+  } else {
+    chibis.forEach(function (c) { c.enter(); });
+  }
+
   /* ---------- Years of experience, computed from start dates ---------- */
   var now = new Date();
   document.querySelectorAll('[data-years-since]').forEach(function (el) {

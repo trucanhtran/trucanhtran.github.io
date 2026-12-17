@@ -274,9 +274,10 @@ strong { font-weight: 700; }
 
 .hero-cta { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 32px; }
 
+.hud-row { position: relative; width: fit-content; max-width: 100%; margin-top: 44px; }
 .hud {
   display: grid; grid-template-columns: repeat(3, minmax(0, 170px)); gap: 20px;
-  margin: 44px 0 0;
+  margin: 0;
 }
 .hud-item {
   display: flex; flex-direction: column-reverse;
@@ -346,6 +347,90 @@ strong { font-weight: 700; }
     linear-gradient(#5fae80 0 0) 0 8px / 100% 12px no-repeat,
     repeating-linear-gradient(90deg, #6b4f45 0 16px, #5e463d 16px 32px) 0 20px / 100% 20px no-repeat;
 }
+
+/* ---------- Pixel chibi ----------
+   Sprite sheets are 5 frames of 32x37 px: idle, blink, action 0, action 1, happy.
+   --s is the pixel scale; frames are drawn by tools/chibi.py. */
+.chibi {
+  --s: 4;
+  --fw: calc(32px * var(--s));
+  position: relative; display: block; z-index: 5;
+  width: var(--fw); height: calc(37px * var(--s));
+  padding: 0; border: 0; background: none;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.chibi:focus-visible { outline-offset: 2px; }
+.chibi-sprite {
+  position: absolute; inset: 0;
+  background-repeat: no-repeat;
+  background-size: calc(var(--fw) * 5) 100%;
+  background-position: 0 0;
+  image-rendering: pixelated;
+  animation: chibi-idle 4s steps(1) infinite;
+}
+.chibi:hover .chibi-sprite { transform: translateY(calc(-1px * var(--s))); }
+.chibi.is-acting .chibi-sprite { animation: chibi-act 0.5s steps(1) infinite; }
+.chibi.is-happy .chibi-sprite { animation: none; background-position: calc(var(--fw) * -4) 0; }
+
+.chibi-jacket .chibi-sprite { background-image: url("../img/chibi/jacket.png"); }
+
+@keyframes chibi-idle {
+  0%, 94% { background-position: 0 0; }
+  95%, 100% { background-position: calc(var(--fw) * -1) 0; }
+}
+@keyframes chibi-act {
+  0%, 49% { background-position: calc(var(--fw) * -2) 0; }
+  50%, 100% { background-position: calc(var(--fw) * -3) 0; }
+}
+
+/* entrance: hidden until its section scrolls into view (only when JS runs) */
+.js .chibi { opacity: 0; }
+.js .chibi.is-in { opacity: 1; animation: chibi-hop 0.6s steps(6); }
+@keyframes chibi-hop {
+  0% { opacity: 0; transform: translateY(24px); }
+  35% { opacity: 1; transform: translateY(-16px); }
+  70% { transform: translateY(0); }
+  85% { transform: translateY(-4px); }
+  100% { transform: translateY(0); }
+}
+
+/* speech bubble: to the right of the head by default */
+.chibi-bubble {
+  position: absolute; left: calc(100% + 10px); bottom: 62%;
+  width: max-content; max-width: 220px;
+  padding: 6px 12px;
+  font: 600 16px/1.3 var(--font); text-align: left; color: var(--on-pastel);
+  background: #ffffff;
+  box-shadow: 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink);
+  opacity: 0; transform: translateY(6px);
+  transition: opacity 0.2s steps(2), transform 0.2s steps(2);
+  pointer-events: none;
+}
+.chibi-bubble::before, .chibi-bubble::after {
+  content: ""; position: absolute;
+  clip-path: polygon(100% 0, 100% 100%, 66% 100%, 66% 66%, 33% 66%, 33% 33%, 0 33%, 0 0);
+}
+.chibi-bubble::before { right: calc(100% + 3px); bottom: 6px; width: 12px; height: 12px; background: var(--ink); }
+.chibi-bubble::after { right: 100%; bottom: 9px; width: 9px; height: 9px; background: #ffffff; }
+.chibi.is-talking .chibi-bubble { opacity: 1; transform: none; }
+
+.chibi-heart {
+  position: absolute; left: 50%; top: 0;
+  width: 27px; height: 24px;
+  pointer-events: none;
+  animation: chibi-heart 0.9s steps(6) forwards;
+}
+@keyframes chibi-heart {
+  from { opacity: 1; transform: translate(-50%, 0); }
+  to { opacity: 0; transform: translate(-50%, -56px); }
+}
+
+/* hero: stands next to the HUD blocks; bubble above the head */
+.chibi-hero { position: absolute; left: calc(100% + 40px); bottom: 0; }
+.chibi-hero .chibi-bubble { left: 50%; bottom: calc(100% + 12px); transform: translate(-50%, 6px); text-align: center; }
+.chibi-hero.is-talking .chibi-bubble { transform: translate(-50%, 0); }
+.chibi-hero .chibi-bubble::before { right: auto; left: calc(50% - 6px); bottom: -12px; transform: rotate(90deg); }
+.chibi-hero .chibi-bubble::after { right: auto; left: calc(50% - 6px); bottom: -9px; transform: rotate(90deg); }
 
 /* ---------- Sections ---------- */
 .section {
@@ -575,6 +660,15 @@ strong { font-weight: 700; }
 }
 
 /* ---------- Responsive ---------- */
+@media (max-width: 1120px) {
+  /* not enough room beside the HUD: stand underneath it, bubble to the right */
+  .chibi-hero { position: relative; left: auto; margin-top: 28px; --s: 3; }
+  .chibi-hero .chibi-bubble { left: calc(100% + 10px); bottom: 62%; transform: translateY(6px); text-align: left; }
+  .chibi-hero.is-talking .chibi-bubble { transform: none; }
+  .chibi-hero .chibi-bubble::before { left: auto; right: calc(100% + 3px); bottom: 6px; transform: none; }
+  .chibi-hero .chibi-bubble::after { left: auto; right: 100%; bottom: 9px; transform: none; }
+}
+
 @media (max-width: 1060px) {
   .skills-grid { grid-template-columns: repeat(2, 1fr); }
   .projects-grid { grid-template-columns: repeat(2, 1fr); }
