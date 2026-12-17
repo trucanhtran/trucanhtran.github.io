@@ -12,7 +12,7 @@ Plain HTML, CSS and a little JavaScript. No build step, no dependencies, so it r
   ([Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) and [Pixelify Sans](https://fonts.google.com/specimen/Pixelify+Sans))
 - Game-style sections: player card, inventory (skills), quest log (experience), stages cleared (projects),
   achievements (AWS badge), save point (education)
-- Pixel-art portrait that turns back into the real photo on hover or tap
+- Portrait photo in a pixel frame (1x and 2x versions, so it stays sharp on high-density screens)
 - AWS badge embedded from Credly, with a plain link shown if the embed can't load
 - Day / night theme (follows the system setting, remembers the visitor's choice)
 - Responsive layout with a mobile menu
@@ -24,9 +24,9 @@ Plain HTML, CSS and a little JavaScript. No build step, no dependencies, so it r
 ```
 index.html              # all page content (pixel icons are inline SVG)
 assets/css/style.css    # styles; palette and theme colors are CSS variables in :root
-assets/js/main.js       # theme toggle, mobile menu, avatar swap, Credly fallback, scroll effects
-assets/img/avatar.jpg        # original photo
-assets/img/avatar-pixel.png  # 48×64 pixel-art version, scaled up with image-rendering: pixelated
+assets/js/main.js       # theme toggle, mobile menu, Credly fallback, scroll effects
+assets/img/portrait-240.jpg  # portrait, 240×320 (1x)
+assets/img/portrait-480.jpg  # portrait, 480×640 (2x, high-density screens)
 assets/img/px/          # pixel sprites (gem, heart, star, cloud, trophy) as crisp SVG
 ```
 

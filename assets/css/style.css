@@ -305,30 +305,17 @@ strong { font-weight: 700; }
 .hearts img { width: 18px; height: 16px; }
 
 .avatar {
-  position: relative; display: block;
   width: 240px; aspect-ratio: 3 / 4;
-  margin: 20px auto 0; padding: 0;
-  border: 0; background: var(--blue); cursor: pointer;
+  margin: 20px auto 0;
+  background: var(--blue);
   overflow: hidden;
   box-shadow:
     0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink),
     -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink);
 }
-.avatar-px { width: 100%; height: 100%; image-rendering: pixelated; }
-/* the pixel image is a crop of the photo; position the photo so the two line up */
-.avatar-real {
-  position: absolute; max-width: none;
-  width: 156.67%; height: 156.25%;
-  left: -28.33%; top: -43.75%;
-  opacity: 0;
-  transition: opacity 0.4s steps(5);
-}
-.avatar:hover .avatar-real,
-.avatar:focus-visible .avatar-real,
-.avatar[aria-pressed="true"] .avatar-real { opacity: 1; }
-.avatar-hint { margin-top: 10px; text-align: center; font-size: 14px; color: var(--muted); }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
 
-.player-stats { margin: 14px 20px 0; display: grid; gap: 6px; }
+.player-stats { margin: 22px 20px 0; display: grid; gap: 6px; }
 .player-stats div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 2px dashed var(--dash); padding-bottom: 6px; }
 .player-stats div:last-child { border-bottom: 0; padding-bottom: 0; }
 .player-stats dt { font-family: var(--font-px); font-size: 10px; color: var(--muted); text-transform: uppercase; align-self: center; }

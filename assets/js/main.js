@@ -47,16 +47,6 @@
     });
   }
 
-  /* ---------- Avatar: tap to swap pixel art and photo ---------- */
-  var avatar = document.getElementById('avatar');
-  if (avatar) {
-    avatar.addEventListener('click', function () {
-      var on = avatar.getAttribute('aria-pressed') !== 'true';
-      avatar.setAttribute('aria-pressed', String(on));
-      avatar.setAttribute('aria-label', on ? 'Show the pixel-art portrait' : 'Show the original photo');
-    });
-  }
-
   /* ---------- Credly badge: fall back to a link if the embed never loads ---------- */
   var badgeFrame = document.getElementById('badge-frame');
   if (badgeFrame) {
