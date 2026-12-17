@@ -89,10 +89,22 @@
       setTimeout(function () { h.remove(); }, 1000);
     }
 
+    var mode = el.getAttribute('data-enter') || 'hop';
     el.enter = function () {
       if (el.classList.contains('is-in')) return;
       el.classList.add('is-in');
-      setTimeout(function () { act(2400); say(lines[0], 3800); }, reduceMotion ? 0 : 500);
+      if (reduceMotion) { say(lines[0], 3800); return; }
+      if (mode === 'walk') {
+        el.classList.add('is-walking');
+        setTimeout(function () {
+          el.classList.remove('is-walking');
+          say(lines[0], 3800);
+        }, 1800);
+        return;
+      }
+      el.classList.add('is-hopping');
+      setTimeout(function () { el.classList.remove('is-hopping'); }, 700);
+      setTimeout(function () { act(2400); say(lines[0], 3800); }, 500);
     };
 
     el.addEventListener('click', function () {
@@ -109,19 +121,15 @@
   var chibis = Array.prototype.slice.call(document.querySelectorAll('.chibi'));
   chibis.forEach(setupChibi);
   if ('IntersectionObserver' in window) {
+    // watch each character itself: long sections never get 35% on screen at once on phones
     var chibiObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
-        chibis.forEach(function (c) {
-          if (entry.target.contains(c)) c.enter();
-        });
+        entry.target.enter();
         chibiObserver.unobserve(entry.target);
       });
-    }, { threshold: 0.35 });
-    chibis.forEach(function (c) {
-      var section = c.closest('section') || c;
-      chibiObserver.observe(section);
-    });
+    }, { threshold: 0.6, rootMargin: '0px 0px -8% 0px' });
+    chibis.forEach(function (c) { chibiObserver.observe(c); });
   } else {
     chibis.forEach(function (c) { c.enter(); });
   }

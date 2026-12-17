@@ -13,8 +13,10 @@ Plain HTML, CSS and a little JavaScript. No build step, no dependencies, so it r
 - Game-style sections: player card, inventory (skills), quest log (experience), stages cleared (projects),
   achievements (AWS badge), save point (education)
 - Portrait photo in a pixel frame (1x and 2x versions, so it stays sharp on high-density screens)
-- Pixel chibi character: hops in when her section scrolls into view, waves and talks in a speech bubble;
-  click her for a happy face, a heart and a new line
+- Pixel chibi character in five outfits, one per section: leather jacket (hero, contact), adventurer
+  (skills: "item get", experience: walks in), builder (projects: hammering), party dress (badges: trophy
+  and confetti) and graduate (education: cap toss). Each hops or walks in when it scrolls into view,
+  plays its action and talks in a speech bubble; click for a happy face, a heart and a new line
 - AWS badge embedded from Credly, with a plain link shown if the embed can't load
 - Day / night theme (follows the system setting, remembers the visitor's choice)
 - Responsive layout with a mobile menu
@@ -30,7 +32,7 @@ assets/js/main.js       # theme toggle, mobile menu, Credly fallback, scroll eff
 assets/img/portrait-240.jpg  # portrait, 240×320 (1x)
 assets/img/portrait-480.jpg  # portrait, 480×640 (2x, high-density screens)
 assets/img/px/          # pixel sprites (gem, heart, star, cloud, trophy) as crisp SVG
-assets/img/chibi/       # chibi sprite sheets, one per outfit (5 frames of 32×37 px)
+assets/img/chibi/       # chibi sprite sheets (5 frames of 36×40 px: idle, blink, action ×2, happy)
 tools/chibi.py          # draws the chibi sprite sheets (Python + Pillow)
 ```
 
