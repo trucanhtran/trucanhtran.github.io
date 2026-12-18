@@ -51,6 +51,7 @@ In the repository, go to **Settings → Pages**, choose **Deploy from a branch**
 ## Editing
 
 - All text lives in `index.html`.
+- After changing `style.css` or `main.js`, bump the `?v=` number on their links in `index.html` so browsers fetch the new file instead of a cached copy.
 - Colors are CSS variables at the top of `assets/css/style.css` (`--pink`, `--blue`, `--mint`, `--lav`, `--yellow`, …).
 - To redraw or add chibi outfits, edit `tools/chibi.py` and run `python3 tools/chibi.py assets/img/chibi --preview`.
 - To show a different Credly badge, change `data-share-badge-id` in the Badges section and the two Credly links next to it.
