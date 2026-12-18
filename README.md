@@ -8,8 +8,10 @@ Plain HTML, CSS and a little JavaScript. No build step, no dependencies, so it r
 
 ## Features
 
-- Pixel-art look with a pastel palette: notched pixel borders, hard stepped shadows, pixel fonts
-  ([Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) and [Pixelify Sans](https://fonts.google.com/specimen/Pixelify+Sans))
+- Pixel-art look with a pastel palette: notched pixel borders and hard stepped shadows. Three fonts:
+  [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) for headings and buttons,
+  [VT323](https://fonts.google.com/specimen/VT323) for labels, dates, chips and card titles, and
+  [Nunito](https://fonts.google.com/specimen/Nunito) for paragraphs
 - Game-style sections: player card, inventory (skills), quest log (experience), stages cleared (projects),
   achievements (AWS badge), save point (education)
 - Portrait photo in a pixel frame (1x and 2x versions, so it stays sharp on high-density screens)
