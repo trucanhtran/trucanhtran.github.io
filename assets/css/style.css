@@ -182,6 +182,9 @@ strong { font-weight: 700; }
 .btn:active { transform: translate(var(--b), var(--b)); --s: transparent; }
 .btn .px-icon { width: 20px; }
 .btn-lg { padding: 18px 24px; font-size: 13px; }
+/* small "CV" download button in the sticky header */
+.btn-nav { --b: 3px; gap: 8px; padding: 9px 12px; font-size: 11px; }
+.btn-nav .px-icon { width: 15px; }
 
 /* ---------- Chips & tags ---------- */
 .tag {
@@ -771,6 +774,8 @@ strong { font-weight: 700; }
   .float-gem { display: none; }
   .btn { padding: 13px 16px; font-size: 11px; }
   .btn-lg { width: 100%; font-size: 12px; }
+  .btn-nav { padding: 9px 12px; }
+  .brand-name { white-space: nowrap; }
   .contact-card { padding: 44px 22px; }
   .dialog { padding: 36px 22px 34px; }
   .quest, .project-card, .edu-card { padding: 22px 20px; }
@@ -781,4 +786,9 @@ strong { font-weight: 700; }
   .chibi-perch, .chibi-perch-edu { margin-right: 4px; }
   .contact-card .chibi { left: 16px; }
   .contact { padding-top: 160px; }
+}
+
+@media (max-width: 380px) {
+  /* very narrow phones: keep the gem logo, drop the name so the header fits on one line */
+  .brand-name { display: none; }
 }

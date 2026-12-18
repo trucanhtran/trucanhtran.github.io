@@ -31,6 +31,7 @@ Plain HTML, CSS and a little JavaScript. No build step, no dependencies, so it r
 index.html              # all page content (pixel icons are inline SVG)
 assets/css/style.css    # styles; palette and theme colors are CSS variables in :root
 assets/js/main.js       # theme toggle, mobile menu, Credly fallback, scroll effects
+assets/cv/               # downloadable CV (PDF), linked from the header "CV" button and the contact section
 assets/img/portrait-240.jpg  # portrait, 240×320 (1x)
 assets/img/portrait-480.jpg  # portrait, 480×640 (2x, high-density screens)
 assets/img/px/          # pixel sprites (gem, heart, star, cloud, trophy) as crisp SVG
@@ -53,6 +54,7 @@ In the repository, go to **Settings → Pages**, choose **Deploy from a branch**
 ## Editing
 
 - All text lives in `index.html`.
+- To update the CV, replace the PDF in `assets/cv/`. If the file name changes, update both CV download links in `index.html`.
 - After changing `style.css` or `main.js`, bump the `?v=` number on their links in `index.html` so browsers fetch the new file instead of a cached copy.
 - Colors are CSS variables at the top of `assets/css/style.css` (`--pink`, `--blue`, `--mint`, `--lav`, `--yellow`, …).
 - To redraw or add chibi outfits, edit `tools/chibi.py` and run `python3 tools/chibi.py assets/img/chibi --preview`.
