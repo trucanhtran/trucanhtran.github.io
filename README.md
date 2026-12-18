@@ -14,7 +14,7 @@ Plain HTML, CSS and a little JavaScript. No build step, no dependencies, so it r
   [Nunito](https://fonts.google.com/specimen/Nunito) for paragraphs
 - Game-style sections: player card, inventory (skills), quest log (experience), stages cleared (projects),
   achievements (AWS badge), save point (education)
-- Portrait photo in a pixel frame (1x and 2x versions, so it stays sharp on high-density screens)
+- Portrait photo in a pixel frame (1x, 2x and 3x versions, so it stays sharp on high-density screens)
 - Pixel chibi character in five outfits, one per section: leather jacket (hero, contact), adventurer
   (skills: "item get", experience: walks in), builder (projects: hammering), party dress (badges: trophy
   and confetti) and graduate (education: cap toss). Each hops or walks in when it scrolls into view,
@@ -32,8 +32,9 @@ index.html              # all page content (pixel icons are inline SVG)
 assets/css/style.css    # styles; palette and theme colors are CSS variables in :root
 assets/js/main.js       # theme toggle, mobile menu, Credly fallback, scroll effects
 assets/cv/               # downloadable CV (PDF), linked from the header "CV" button and the contact section
-assets/img/portrait-240.jpg  # portrait, 240×320 (1x)
-assets/img/portrait-480.jpg  # portrait, 480×640 (2x, high-density screens)
+assets/img/avatar-240.jpg    # portrait, 240×320 (1x)
+assets/img/avatar-480.jpg    # portrait, 480×640 (2x)
+assets/img/avatar-720.jpg    # portrait, 720×960 (3x phones), also the link-preview image
 assets/img/px/          # pixel sprites (gem, heart, star, cloud, trophy) as crisp SVG
 assets/img/chibi/       # chibi sprite sheets (5 frames of 36×40 px: idle, blink, action ×2, happy)
 tools/chibi.py          # draws the chibi sprite sheets (Python + Pillow)
