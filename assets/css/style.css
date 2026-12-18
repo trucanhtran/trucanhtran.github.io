@@ -541,6 +541,7 @@ strong { font-weight: 700; }
 .quest h3 { font-size: 26px; font-weight: 700; line-height: 1.25; }
 .quest .at { color: var(--muted); font-weight: 500; }
 .quest .at a { color: var(--accent-text); }
+.quest-desc { margin-top: 8px; color: var(--muted); max-width: 80ch; }
 
 .bullets { margin-top: 12px; display: grid; gap: 6px; }
 .bullets li { position: relative; padding-left: 24px; color: var(--muted); }
@@ -552,12 +553,23 @@ strong { font-weight: 700; }
 
 /* ---------- Projects ---------- */
 .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 32px; }
+/* "World" sub-headings that group the project cards by company */
+.world {
+  --b: 3px;
+  display: inline-block;
+  margin: 0 0 28px;
+  padding: 8px 12px;
+  font-family: var(--font-px); font-size: 11px; line-height: 1.5; text-transform: uppercase;
+  background: var(--tone); color: var(--on-pastel);
+}
+.projects-grid + .world { margin-top: 64px; }
 .project-card {
   display: flex; flex-direction: column;
   padding: 24px 24px 26px;
   background: var(--surface);
 }
-.project-card.featured { grid-column: 1 / -1; background: var(--tone); color: var(--on-pastel); }
+.project-card.featured { background: var(--tone); color: var(--on-pastel); }
+.project-card.wide { grid-column: span 2; }
 .project-card.featured .period,
 .project-card.featured .client,
 .project-card.featured .desc,
@@ -575,8 +587,8 @@ strong { font-weight: 700; }
 .project-link:hover { background: var(--yellow); }
 .project-link .px-icon { width: 11px; }
 
-.project-card h3 { font-size: 24px; font-weight: 700; line-height: 1.25; }
-.project-card.featured h3 { font-family: var(--font-px); font-size: 24px; font-weight: 400; }
+.project-card h4 { margin: 0; font-size: 24px; font-weight: 700; line-height: 1.25; }
+.project-card.wide h4 { font-family: var(--font-px); font-size: 22px; font-weight: 400; line-height: 1.4; }
 .client { margin-top: 6px; font-size: 16px; color: var(--muted); }
 .desc { margin-top: 12px; color: var(--muted); }
 .project-card.featured .desc { max-width: 72ch; }
@@ -748,6 +760,7 @@ strong { font-weight: 700; }
   .container { width: min(1120px, 100% - 36px); }
   .brand-name { font-size: 12px; }
   .skills-grid, .projects-grid { grid-template-columns: 1fr; }
+  .project-card.wide { grid-column: auto; }
   .hud { grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .hud-item { padding: 10px; }
   .hud-item dd { font-size: 17px; }
@@ -761,8 +774,8 @@ strong { font-weight: 700; }
   .dialog { padding: 36px 22px 34px; }
   .quest, .project-card, .edu-card { padding: 22px 20px; }
   .achievement { padding: 28px 22px; }
-  .quest h3, .project-card h3, .edu-card h3 { font-size: 22px; }
-  .project-card.featured h3 { font-size: 20px; }
+  .quest h3, .project-card h4, .edu-card h3 { font-size: 22px; }
+  .project-card.wide h4 { font-size: 18px; }
   .chibi:not(.chibi-hero) { --s: 3; }
   .chibi-perch, .chibi-perch-edu { margin-right: 4px; }
   .contact-card .chibi { left: 16px; }
