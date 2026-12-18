@@ -276,7 +276,8 @@ strong { font-weight: 700; }
 .lead { margin-top: 16px; font-size: 18px; color: var(--muted); max-width: 58ch; }
 .lead a { color: var(--accent-text); font-weight: 700; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 
-.hero-cta { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 32px; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+.hero-cta .btn { padding-left: 16px; padding-right: 16px; }
 
 .hud-row { position: relative; width: fit-content; max-width: 100%; margin-top: 44px; }
 .hud {
