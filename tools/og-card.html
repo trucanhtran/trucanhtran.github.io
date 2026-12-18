@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+<style>
+  :root { --ink: #3b2f4a; --pink: #ffafcc; --pink-soft: #ffc8dd; --yellow: #ffe27a; --mint: #c9f2d8; --lav: #e6d9f6; --blue: #d7ecff; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    font-family: "Nunito", sans-serif; color: var(--ink);
+    background:
+      linear-gradient(rgba(59,47,74,.06) 2px, transparent 2px) 0 0 / 32px 32px,
+      linear-gradient(90deg, rgba(59,47,74,.06) 2px, transparent 2px) 0 0 / 32px 32px,
+      linear-gradient(#d7ecff, #fff7ee 75%);
+  }
+  .px { box-shadow: 0 -5px 0 0 var(--ink), 0 5px 0 0 var(--ink), -5px 0 0 0 var(--ink), 5px 0 0 0 var(--ink),
+                    5px 10px 0 0 var(--ink), 10px 5px 0 0 var(--ink); }
+  .px-flat { box-shadow: 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink); }
+
+  .photo-card { position: absolute; left: 78px; top: 70px; width: 336px; background: #fff; }
+  .photo-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px;
+               background: #cdb4db; border-bottom: 5px solid var(--ink); font: 13px/1 "Press Start 2P"; }
+  .hearts img { width: 22px; height: 20px; image-rendering: pixelated; margin-left: 4px; }
+  .photo-card .photo { display: block; width: 336px; height: 410px; object-fit: cover; object-position: 50% 30%; }
+
+  .copy { position: absolute; left: 490px; top: 78px; right: 60px; }
+  .tag { display: inline-flex; align-items: center; gap: 10px; padding: 4px 14px; background: #fff; font: 28px/1.2 "VT323"; }
+  .tag img { width: 22px; height: 22px; image-rendering: pixelated; }
+  h1 { margin-top: 34px; font: 46px/1.35 "Press Start 2P"; letter-spacing: -1px; }
+  .hl { display: inline-block; margin-top: 8px; padding: 0 10px; background: var(--pink); box-shadow: 7px 7px 0 0 var(--ink); }
+  .role { display: flex; align-items: center; gap: 14px; margin-top: 30px; font: 50px/1 "VT323"; }
+  .role img { width: 40px; height: 32px; image-rendering: pixelated; }
+  .chips { display: flex; flex-wrap: wrap; gap: 16px 18px; margin-top: 30px; }
+  .chip { padding: 6px 14px; font: 28px/1.15 "VT323"; }
+  .chip.aws { background: var(--yellow); }
+  .chip.stat { background: var(--mint); }
+  .url { position: absolute; left: 490px; bottom: 62px; font: 34px/1 "VT323"; color: #6c6080; }
+
+  .chibi { position: absolute; right: 70px; bottom: 34px; width: 144px; height: 160px;
+           background: url("../assets/img/chibi/jacket.png") 0 0 / 720px 160px no-repeat;
+           image-rendering: pixelated; }
+  .star { position: absolute; width: 27px; height: 27px; image-rendering: pixelated; }
+  .gem { position: absolute; left: 380px; top: 300px; width: 60px; height: 48px; image-rendering: pixelated; }
+  .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 34px;
+    background:
+      repeating-linear-gradient(90deg, #9be7b4 0 12px, transparent 12px 24px) 0 0 / 100% 8px no-repeat,
+      linear-gradient(#9be7b4 0 0) 0 8px / 100% 10px no-repeat,
+      repeating-linear-gradient(90deg, #f0cfa8 0 16px, #e9c095 16px 32px) 0 18px / 100% 16px no-repeat; }
+  .ground::before { content: ""; position: absolute; left: 0; right: 0; top: 18px; height: 4px; background: var(--ink); opacity: .85; }
+</style>
+</head>
+<body>
+  <img class="star" src="../assets/img/px/star.svg" style="left: 40px; top: 30px" alt="" />
+  <img class="star" src="../assets/img/px/star.svg" style="right: 120px; top: 40px" alt="" />
+  <img class="star" src="../assets/img/px/star.svg" style="right: 46px; top: 250px" alt="" />
+
+  <div class="photo-card px">
+    <div class="photo-bar"><span>PLAYER 1</span>
+      <span class="hearts"><img src="../assets/img/px/heart.svg" alt="" /><img src="../assets/img/px/heart.svg" alt="" /><img src="../assets/img/px/heart.svg" alt="" /></span>
+    </div>
+    <img class="photo" src="../assets/img/avatar-720.jpg" alt="" />
+  </div>
+  <img class="gem" src="../assets/img/px/gem.svg" alt="" />
+
+  <div class="copy">
+    <span class="tag px-flat"><img src="../assets/img/px/star.svg" alt="" /> Ho Chi Minh City, Vietnam</span>
+    <h1>Tran Thi<br /><span class="hl">Truc Anh</span></h1>
+    <p class="role"><img src="../assets/img/px/gem.svg" alt="" /> Ruby on Rails Developer</p>
+    <div class="chips">
+      <span class="chip aws px-flat">AWS Certified Solutions Architect – Associate</span>
+      <span class="chip stat px-flat">5+ years · 600+ merged PRs</span>
+    </div>
+  </div>
+  <p class="url">trucanhtran.github.io</p>
+  <div class="chibi"></div>
+  <div class="ground"></div>
+</body>
+</html>
