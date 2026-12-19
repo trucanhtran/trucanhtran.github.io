@@ -35,7 +35,8 @@ assets/cv/               # downloadable CV (PDF), linked from the header "CV" bu
 assets/img/avatar-240.jpg    # portrait, 240×320 (1x)
 assets/img/avatar-480.jpg    # portrait, 480×640 (2x)
 assets/img/avatar-720.jpg    # portrait, 720×960 (3x phones)
-assets/img/og-card.jpg       # 1200×630 link-preview card (og:image), made from tools/og-card.html
+assets/img/og-card-v2.jpg    # 1200×630 link-preview card (og:image), made from tools/og-card.html
+tools/cv/                    # CV source (cv.html + fonts); `node tools/cv/render.js` writes the PDF in assets/cv/
 assets/img/px/          # pixel sprites (gem, heart, star, cloud, trophy) as crisp SVG
 assets/img/chibi/       # chibi sprite sheets (5 frames of 36×40 px: idle, blink, action ×2, happy)
 tools/chibi.py          # draws the chibi sprite sheets (Python + Pillow)
@@ -60,6 +61,6 @@ In the repository, go to **Settings → Pages**, choose **Deploy from a branch**
 - After changing `style.css` or `main.js`, bump the `?v=` number on their links in `index.html` so browsers fetch the new file instead of a cached copy.
 - Colors are CSS variables at the top of `assets/css/style.css` (`--pink`, `--blue`, `--mint`, `--lav`, `--yellow`, …).
 - To update the link-preview card, open `tools/og-card.html` in a 1200×630 browser window, screenshot it and save it as
-  `assets/img/og-card.jpg` (under 300 KB). Use a new file name or a `?v=` query if platforms keep showing the old card.
+  `assets/img/og-card-v2.jpg` (under 300 KB). Use a new file name or a `?v=` query if platforms keep showing the old card.
 - To redraw or add chibi outfits, edit `tools/chibi.py` and run `python3 tools/chibi.py assets/img/chibi --preview`.
 - To show a different Credly badge, change `data-share-badge-id` in the Badges section and the two Credly links next to it.

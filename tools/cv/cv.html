@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Tran Thi Truc Anh – Ruby on Rails Developer</title>
+<style>
+  @font-face { font-family: "InterStatic"; font-weight: 400; src: url("fonts/Inter-400.woff") format("woff"); }
+  @font-face { font-family: "InterStatic"; font-weight: 700; src: url("fonts/Inter-700.woff") format("woff"); }
+</style>
+<style>
+  @page { size: A4; margin: 15mm 17mm 15mm 17mm; }
+  :root { --navy: #1c2b44; --blue: #2b5c8f; --gray: #66707e; --text: #222; --rule: #1f3b63; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "InterStatic", "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--text);
+         font-size: 9.6pt; line-height: 1.5; -webkit-print-color-adjust: exact; }
+  a { color: var(--blue); text-decoration: none; }
+  h1 { margin: 0; font-size: 25pt; line-height: 1.15; color: var(--navy); font-weight: 700; letter-spacing: -0.01em; }
+  .subtitle { margin: 5pt 0 7pt; font-size: 11.6pt; font-weight: 700; color: var(--blue); }
+  .contact { color: var(--gray); font-size: 8.9pt; line-height: 1.6; }
+  .contact .sep { color: #a5adb8; padding: 0 1pt; }
+  h2 { margin: 15pt 0 7pt; padding-bottom: 4pt; border-bottom: 1.4pt solid var(--rule);
+       font-size: 11pt; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--navy); }
+  p { margin: 0; }
+  ul { margin: 4pt 0 0; padding-left: 14pt; }
+  li { margin: 0 0 3.2pt; padding-left: 1pt; }
+  li::marker { color: var(--text); }
+  b, strong { font-weight: 700; color: #111; }
+  .job { margin-top: 2pt; break-inside: avoid-page; }
+  .job + .job { margin-top: 10pt; }
+  .job-title { font-size: 10.4pt; font-weight: 700; color: var(--navy); }
+  .job-meta { color: var(--gray); font-size: 9.2pt; margin: 1pt 0 3pt; }
+  .skills li { margin-bottom: 1.6pt; }
+  .keep { break-inside: avoid-page; }
+</style>
+</head>
+<body>
+  <h1>Tran Thi Truc Anh</h1>
+  <p class="subtitle">Ruby on Rails Developer (4+ years) · AWS Certified Solutions Architect – Associate</p>
+  <div class="contact">
+    Ho Chi Minh City, Vietnam <span class="sep">·</span> +84 937 793 154 <span class="sep">·</span>
+    <a href="mailto:anhtructran111@gmail.com">anhtructran111@gmail.com</a> <span class="sep">·</span>
+    LinkedIn: <a href="https://www.linkedin.com/in/anhtructran/">linkedin.com/in/anhtructran</a><br />
+    GitHub: <a href="https://github.com/trucanhtran">github.com/trucanhtran</a> <span class="sep">·</span>
+    Portfolio: <a href="https://trucanhtran.github.io">trucanhtran.github.io</a> <span class="sep">·</span>
+    Credly: <a href="https://www.credly.com/badges/cf88fdfc-c50c-4af0-a5b3-a728df590e4c/public_url">AWS certification</a>
+  </div>
+
+  <h2>Summary</h2>
+  <p>
+    Ruby on Rails developer with 4+ years of hands-on Ruby on Rails experience since 2021, including 3+ years building
+    ITviec, one of Vietnam's leading IT job platforms. Delivered 600+ merged pull requests across employer APIs,
+    AI-powered recruiting features, access control and personal data protection. Strong in test automation, security
+    patching and CI with GitHub Actions.
+  </p>
+
+  <h2>Skills</h2>
+  <ul class="skills">
+    <li><b>Backend:</b> Ruby, Ruby on Rails (4+ years), RESTful API, Sidekiq, Devise, CanCanCan</li>
+    <li><b>Frontend:</b> Hotwire (Turbo, Stimulus), JavaScript, TypeScript, ReactJS, HTML, CSS/SCSS</li>
+    <li><b>Databases &amp; search:</b> PostgreSQL, MySQL, Redis, Elasticsearch</li>
+    <li><b>Testing:</b> Minitest, Capybara, Selenium, SimpleCov</li>
+    <li><b>Cloud &amp; DevOps:</b> AWS (S3), Docker, GitHub Actions, Capistrano</li>
+    <li><b>Security:</b> Brakeman, bundle-audit, Dependabot, OWASP Top 10</li>
+    <li><b>Analytics:</b> Mixpanel, Google Tag Manager, Kibana</li>
+    <li><b>Tools:</b> Git, GitHub, Jira, Figma, Claude Code</li>
+  </ul>
+
+  <h2>Work Experience</h2>
+  <div class="job" style="break-inside: auto;">
+    <div class="job-title">ITviec — Middle Ruby on Rails Developer</div>
+    <div class="job-meta">11/2023 – Present · Ho Chi Minh City</div>
+    <p>
+      IT job platform for job seekers, employers and internal admins. Rails monolith on Ruby 3.4 and Rails 8 with
+      PostgreSQL, Redis, Elasticsearch, Sidekiq and Hotwire. Team of 7, working with Product Owners, Designers and QC
+      in Agile sprints.
+    </p>
+    <ul>
+      <li><b>Employer API &amp; CRM:</b> Built the public Jobs API for employers (jobs, applications, credits, locations,
+        skill tags, AI Match and Talent Finder CVs) and its developer documentation. Integrated Microsoft Dynamics 365
+        CRM to sync leads, purchase orders, opportunities and jobs.</li>
+      <li><b>AI-powered recruiting:</b> Built features for AI Match, Talent Finder and Talent Connect. Improved AI CV
+        scanning to remove duplicate and fabricated employment history, added batch delivery of matched CVs to
+        employers, and built an employer–candidate invitation chat with email and SMS notifications. Indexed CV content
+        into Elasticsearch.</li>
+      <li><b>Access control &amp; data privacy:</b> Implemented group-based authorization policies for the employer
+        portal with CanCanCan, rolled out behind Flipper feature flags. Built the consent-document upload and review
+        flow to comply with Vietnam's personal data protection regulations.</li>
+      <li><b>Test automation:</b> Wrote Capybara/Selenium system tests for 35+ feature areas across the user, employer
+        and admin portals. Fixed flaky tests and a Chrome incompatibility that broke the whole suite.</li>
+      <li><b>CI/CD:</b> Built GitHub Actions workflows: a scheduled system-test pipeline (PostgreSQL, Redis and
+        Elasticsearch services) with coverage reports and Slack alerts, and a daily bundle-audit vulnerability scan.
+        Deployed releases to staging environments with Capistrano.</li>
+      <li><b>Security:</b> As Dependabot owner, triaged alerts and patched vulnerable gems and npm packages. Moved
+        hard-coded credentials out of Git in the app and data-pipeline scripts, and put the Sidekiq dashboard behind
+        admin login.</li>
+      <li><b>Email campaigns &amp; analytics:</b> Built Sidekiq-driven email campaigns, including survey invitation and
+        reminder sequences with encrypted survey links, salary-report announcements and newsletters. Tracked product
+        events with Mixpanel, Google Tag Manager and Kibana.</li>
+      <li><b>AI-assisted development:</b> Built custom Claude Code agents and skills that automate system-test writing
+        and Dependabot triage, including a scheduled daily check that creates Jira tickets. Reviewed all AI-generated
+        code before merge.</li>
+      <li><b>Also shipped:</b> Customer Admin redesign, Story Hub community (hubs, challenges, posts), segment landing
+        pages, the Urgent Badge add-on, and user profile and CV template improvements.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-title">FPT Telecom — Full-stack Developer (Ruby on Rails)</div>
+    <div class="job-meta">09/2021 – 10/2023 · Ho Chi Minh City</div>
+    <ul>
+      <li><b>ISC internal management system</b> (<a href="https://ip.fpt.vn/">ip.fpt.vn</a>, 09/2021 – 10/2023, team of
+        3): Built and maintained a Ruby on Rails system that manages issues, staff and KPIs, with MySQL and Docker.
+        Designed database schemas and code structure from feature specifications, then delivered features and bug
+        fixes.</li>
+      <li><b>ITSM – IT Service Management</b> (<a href="https://fsm.fpt.vn/">fsm.fpt.vn</a>, 02/2022 – 10/2022, team
+        of 5): Developed the ReactJS frontend of a platform that digitizes internal processes and operations, on a .NET
+        and MSSQL backend.</li>
+      <li><b>Calling Record</b> (Service Assurance and Monitoring Center, 05/2023 – 10/2023, team of 2): Built a
+        call-record management and report evaluation app end to end, with a ReactJS frontend and a .NET/MSSQL
+        backend.</li>
+    </ul>
+  </div>
+
+  <div class="keep">
+    <h2>Certifications</h2>
+    <ul>
+      <li><b>AWS Certified Solutions Architect – Associate</b> — Amazon Web Services, issued 10/2026, valid until 10/2029
+        (<a href="https://www.credly.com/badges/cf88fdfc-c50c-4af0-a5b3-a728df590e4c/public_url">verify on Credly</a>)</li>
+    </ul>
+  </div>
+
+  <div class="keep">
+    <h2>Education</h2>
+    <p><b>University of Economics and Law (UEL), VNU-HCM</b> · 06/2018 – 06/2022</p>
+    <p>Bachelor's degree in E-commerce · Faculty of Information Systems</p>
+  </div>
+
+  <div class="keep">
+    <h2>Languages</h2>
+    <p>
+      Vietnamese (native) · English: working proficiency — daily written communication (technical docs, pull requests,
+      code review, Jira) · Japanese (elementary proficiency)
+    </p>
+  </div>
+</body>
+</html>
